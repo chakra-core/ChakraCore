@@ -46,3 +46,4 @@ This agreement has been signed by:
 |Lukas Kurz| ShortDevelopment|
 |Paul Pluzhnikov|EmployedRussian|
 |Ivan Krasilnikov|ivankra|
+|Yu Mingxuan| amazon-yu|
