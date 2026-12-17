@@ -145,20 +145,21 @@ Var JavascriptObject::EntryPropertyIsEnumerable(RecyclableObject* function, Call
         JavascriptError::ThrowTypeError(scriptContext, JSERR_This_NullOrUndefined, _u("Object.prototype.propertyIsEnumerable"));
     }
 
-    if (args.Info.Count >= 2)
-    {
-        const PropertyRecord* propertyRecord;
-        JavascriptConversion::ToPropertyKey(args[1], scriptContext, &propertyRecord, nullptr);
-        PropertyId propertyId = propertyRecord->GetPropertyId();
+    // A missing property argument is converted with ToPropertyKey like any
+    // other value, so it queries the property named undefined.
+    Var propertyName = args.Info.Count == 1 ? scriptContext->GetLibrary()->GetUndefined() : args[1];
 
-        PropertyDescriptor currentDescriptor;
-        BOOL isCurrentDescriptorDefined = JavascriptOperators::GetOwnPropertyDescriptor(dynamicObject, propertyId, scriptContext, &currentDescriptor);
-        if (isCurrentDescriptorDefined == TRUE)
+    const PropertyRecord* propertyRecord;
+    JavascriptConversion::ToPropertyKey(propertyName, scriptContext, &propertyRecord, nullptr);
+    PropertyId propertyId = propertyRecord->GetPropertyId();
+
+    PropertyDescriptor currentDescriptor;
+    BOOL isCurrentDescriptorDefined = JavascriptOperators::GetOwnPropertyDescriptor(dynamicObject, propertyId, scriptContext, &currentDescriptor);
+    if (isCurrentDescriptorDefined == TRUE)
+    {
+        if (currentDescriptor.IsEnumerable())
         {
-            if (currentDescriptor.IsEnumerable())
-            {
-                return scriptContext->GetLibrary()->GetTrue();
-            }
+            return scriptContext->GetLibrary()->GetTrue();
         }
     }
     return scriptContext->GetLibrary()->GetFalse();
