@@ -20,6 +20,12 @@
   </test>
   <test>
     <default>
+      <files>array_reduce.js</files>
+      <compile-flags>-args summary -endargs</compile-flags>
+    </default>
+  </test>
+  <test>
+    <default>
       <files>array_findlast.js</files>
       <compile-flags>-args summary -endargs</compile-flags>
     </default>
